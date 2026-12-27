@@ -82,7 +82,7 @@ The scan identified a Windows Active Directory Domain Controller for the `voleur
   - The Windows Credential Manager stores saved credentials as encrypted blobs. These blobs are encrypted with DPAPI, so the blob alone is not enough to recover the credential.
   - Decryption requires the user's DPAPI master key, which is stored separately under `AppData\Roaming\Microsoft\Protect\<user-SID>\` and is unlocked using the user's password.
   ![Credential_BLOB.png](Credential_BLOB.png)
-- We located the corresponding DPAPI master key (`08949382-134f-4c63-b93c-ce52efc0aa88`) under the `Protect\<SID>\` directory.
+  - We located the corresponding DPAPI master key (`08949382-134f-4c63-b93c-ce52efc0aa88`) under the `Protect\<SID>\` directory.
   ![Master_Key.png](Master_Key.png)
 - Using `impacket-dpapi`, we decrypted the master key with Todd Wolfe's password, then used the recovered key to decrypt the blob. This revealed a stored credential for `jeremy.combs`.
   ![Decrypted.png](Decrypted.png)
