@@ -1,6 +1,6 @@
 # Voleur Writeup - by Thammanant Thamtaranon
 
-**Voleur** is a **Hard**-difficulty Windows machine hosted on Hack The Box.
+**Voleur** is a **Medium**-difficulty Windows machine hosted on Hack The Box.
 
 ---
 
