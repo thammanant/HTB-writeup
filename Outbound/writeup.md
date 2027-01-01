@@ -57,7 +57,7 @@ The scan identified a Linux host running Ubuntu, with the following notable open
   ![SSH_Failed.png](SSH_Failed.png)
 - Instead, we used it to authenticate to the webmail as `jacob`, which succeeded.
   ![Jacob_Roundcube.png](Jacob_Roundcube.png)
-- Jacob's inbox held two emails. One, an "Important Update" from Tyler, stated that Jacob's password had been changed and disclosed the new one.
+- Jacob's inbox held two emails. The important one, an "Important Update" from Tyler, stated that Jacob's password had been changed and disclosed the new one.
   ![Jacob_Password.png](Jacob_Password.png)
 - Using that password, we authenticated over SSH as `jacob` and captured the user flag.
   ![Jacob.png](Jacob.png)
@@ -65,9 +65,9 @@ The scan identified a Linux host running Ubuntu, with the following notable open
 ---
 
 ## Privilege Escalation
-- Running `sudo -l` as `jacob`, we found we could run `/usr/bin/below *` as root without a password, with a few flags such as `--config`, `--debug` and `-d` explicitly excluded.
+- Running `sudo -l` as `jacob`, we found we could run `/usr/bin/below *` as root without a password.
   ![SUDO.png](SUDO.png)
-- `below` is a system resource monitor by Meta that records and displays live and historical cgroup, process and system resource usage. Running it as root opened its interactive viewer.
+- `below` is a system resource monitor that records and displays live and historical cgroup, process and system resource usage.
   ![Below.png](Below.png)
 - We located below's source under `/opt/below` and read its `Cargo.toml`, which showed the version as 0.8.0.
   ![Below_Version.png](Below_Version.png)
