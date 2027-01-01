@@ -53,7 +53,7 @@ The scan identified a Linux host running Ubuntu, with the following notable open
   ![Tool.png](Tool.png)
 - We used the helper to decrypt the password.
   ![Password.png](Password.png)
-- We tried the recovered password over SSH for both `mel` and `jacob`, but both were denied. This was Jacob's mail password, not his system password.
+- We tried the recovered password over SSH for both `mel` and `jacob`, but both were denied.
   ![SSH_Failed.png](SSH_Failed.png)
 - Instead, we used it to authenticate to the webmail as `jacob`, which succeeded.
   ![Jacob_Roundcube.png](Jacob_Roundcube.png)
